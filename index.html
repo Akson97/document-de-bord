@@ -36,7 +36,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;bac
 /* the day, as a run log */
 .day{margin-top:56px}
 .day-head{display:flex;justify-content:space-between;font-family:var(--display);font-size:14px;color:#9AA4D6;margin-bottom:10px}
-.track{position:relative;display:grid;grid-template-columns:6fr 14fr 5fr 14fr 2.5fr 12fr;gap:4px;height:auto}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:auto}
 .slot{border-radius:10px;padding:14px 14px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit}
 .slot.quiet{background:rgba(255,255,255,.06);color:#9AA4D6;font-family:var(--display);font-size:14px}
 .slot.run{background:#fff;color:var(--ink);box-shadow:0 0 0 0 rgba(255,224,102,0);transition:transform .2s, box-shadow .2s}
@@ -45,6 +45,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;bac
 .slot .name{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1;margin:6px 0}
 .slot .verdict{font-family:var(--display);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center;background:var(--pass-bg);color:var(--pass);border-radius:999px;padding:3px 10px;align-self:flex-start;white-space:nowrap}
 .slot .verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pass)}
+.day-note{color:#B9C1E6;font-size:15px;max-width:70ch;margin:16px 0 0}
 .day-scale{display:flex;justify-content:space-between;font-family:var(--display);font-size:13px;color:#7D88BE;margin-top:8px}
 @media (max-width:860px){
   .track{grid-template-columns:1fr}
@@ -150,26 +151,27 @@ details.annex p{font-size:16px}
     <h1>Une skill, un workflow, une app. Le tout en une journée.</h1>
     <p class="lede">Fil rouge : les partenariats du BDE. Nous avons appris le métier à Claude, automatisé les propositions commerciales avec n8n, puis transformé un cahier des charges en application en ligne. Toutes les entreprises et tous les chiffres sont fictifs.</p>
 
-    <div class="day" aria-label="Déroulé de la journée">
-      <div class="day-head"><span>La journée, telle qu'elle s'est déroulée</span><span>Tous les tests passés</span></div>
+    <div class="day" aria-label="Déroulé réel de la journée">
+      <div class="day-head"><span>La journée telle qu'elle s'est vraiment déroulée</span><span>Heures relevées dans nos outils</span></div>
       <div class="track">
-        <div class="slot quiet">Comptes et notions clés</div>
         <a class="slot run" href="#ex1">
-          <div><span class="t">Exercice 1 · Claude</span><div class="name">Skill « partenariats-bde »</div></div>
+          <div><span class="t">10 h 54 · Exercice 1 · Claude</span><div class="name">Skill « partenariats-bde »</div></div>
           <span class="verdict">Crash test 5/5</span>
         </a>
-        <div class="slot quiet">Déjeuner</div>
         <a class="slot run" href="#ex2">
-          <div><span class="t">Exercice 2 · n8n</span><div class="name">Propositions automatiques</div></div>
-          <span class="verdict">6 nœuds au vert</span>
+          <div><span class="t">11 h 39 · Exercice 2 · n8n</span><div class="name">Propositions automatiques</div></div>
+          <span class="verdict">3 e-mails reçus</span>
         </a>
-        <div class="slot quiet">Pause</div>
         <a class="slot run" href="#ex3">
-          <div><span class="t">Exercice 3 · Vercel</span><div class="name">Horizon Partenaires</div></div>
+          <div><span class="t">Vers 12 h 50 · Exercice 3 · Vercel</span><div class="name">Horizon Partenaires</div></div>
           <span class="verdict">App en ligne</span>
         </a>
+        <a class="slot run" href="#ex2">
+          <div><span class="t">14 h 43 · Vérification</span><div class="name">Oublis corrigés</div></div>
+          <span class="verdict">Prompt v2, 4e prospect</span>
+        </a>
       </div>
-      <div class="day-scale"><span>9 h 30</span><span>13 h 00</span><span>14 h 00</span><span>17 h 30</span></div>
+      <p class="day-note">Les heures sont celles des traces laissées par les outils (fin du crash test, e-mails reçus, mise en ligne, dernière exécution n8n). Nous avons travaillé à notre rythme, sans suivre le découpage horaire indicatif du cahier ; une vérification complète en début d'après-midi nous a fait reprendre plusieurs étapes oubliées.</p>
     </div>
   </div>
 </header>
