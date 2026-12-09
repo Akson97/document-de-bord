@@ -46,16 +46,8 @@ h1 span{color:var(--ink-3)}
 .person b{display:block;font-weight:600}
 .person span{color:var(--ink-3);font-size:14px}
 
-/* vitrine 3D */
-.show{height:260vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;perspective:1600px}
-.plane{display:grid;grid-template-columns:repeat(3,min(30vw,380px));gap:22px;transform-style:preserve-3d;will-change:transform}
-.plane figure{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.04),0 30px 60px -20px rgba(17,17,19,.28);border:1px solid var(--line);aspect-ratio:16/10}
-.plane img{width:100%;height:100%;object-fit:cover;object-position:top}
-.stage .cap{position:absolute;bottom:7vh;left:0;right:0;text-align:center;font-size:15px;color:var(--ink-2);transition:opacity .4s}
-
 /* frise */
-.day{padding:72px 0 24px}
+.day{padding:96px 0 24px}
 .day-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .day h2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0}
 .day-head p{margin:0;color:var(--ink-3);font-size:14.5px;max-width:52ch}
@@ -169,8 +161,6 @@ dialog p{color:var(--ink-2);text-align:center;margin:14px auto 0;font-size:15px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
-  .show{height:auto}.stage{position:relative;height:auto;padding:40px 0}
-  .plane{transform:none!important}
   .flow::after{transition:none}
 }
 
@@ -188,8 +178,6 @@ dialog p{color:var(--ink-2);text-align:center;margin:14px auto 0;font-size:15px}
   .flow{grid-template-columns:1fr 1fr}
   .facts{grid-template-columns:1fr}
   .track{grid-template-columns:1fr}
-  .show{height:200vh}
-  .plane{grid-template-columns:repeat(3,44vw);gap:12px}
 }
 </style>
 </head>
@@ -210,22 +198,6 @@ dialog p{color:var(--ink-2);text-align:center;margin:14px auto 0;font-size:15px}
   </div>
 </div></header>
 
-<section class="show" aria-label="Aperçu des trois réalisations">
-  <div class="stage">
-    <div class="plane" id="plane">
-      <figure><img src="piege1.png" alt="" loading="eager"></figure>
-      <figure><img src="n8n-a9-workflow.jpg" alt="" loading="eager"></figure>
-      <figure><img src="n8n-a7-doc-haut.jpg" alt="" loading="eager"></figure>
-      <figure><img src="etape4-a.png" alt="" loading="eager"></figure>
-      <figure><img src="app-tableau-de-bord.png" alt="L'application Horizon Partenaires" loading="eager"></figure>
-      <figure><img src="n8n-sheet-4.jpg" alt="" loading="eager"></figure>
-      <figure><img src="piege4.png" alt="" loading="eager"></figure>
-      <figure><img src="app-partenaires.png" alt="" loading="eager"></figure>
-      <figure><img src="n8n-a9-boite.jpg" alt="" loading="eager"></figure>
-    </div>
-    <p class="cap" id="cap">Faites défiler</p>
-  </div>
-</section>
 
 <section class="day"><div class="wrap">
   <div class="day-head rv">
@@ -406,24 +378,6 @@ Dans la partie 2, écris les 3 actions concrètes sous forme de liste numéroté
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Vitrine : le plan incliné se redresse au défilement
-(function(){
-  const sec=document.querySelector('.show'), plane=document.getElementById('plane'), cap=document.getElementById('cap');
-  if(reduce) return;
-  const ease=t=>1-Math.pow(1-t,3);
-  function frame(){
-    const r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight;
-    const p=Math.min(1,Math.max(0,-r.top/total)), e=ease(p);
-    const fit=Math.min(1,(innerHeight*.84)/plane.offsetHeight,(innerWidth*.92)/plane.offsetWidth);
-    const rx=52*(1-e), rz=-24*(1-e), s=fit*(.9+.1*e), ty=8*(1-e);
-    plane.style.transform=`translateY(${ty}vh) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${s})`;
-    cap.style.opacity = p<.06 ? 1 : 0;
-  }
-  let ticking=false;
-  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
-  addEventListener('resize',frame); frame();
-})();
 
 // Apparitions
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
