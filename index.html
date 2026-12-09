@@ -214,10 +214,12 @@ details.annex p{font-size:16px}
         </tbody>
       </table></div>
 
-      <h3>Premier test : une vraie fiche de rendez-vous</h3>
-      <div class="prose"><p>Pour une salle d'escalade à Lille, la skill a suivi le plan imposé en 4 parties, proposé un partenariat en nature puis le pack Bronze (deux offres de la plaquette) et signalé d'elle-même la phrase venue de connaissances générales.</p></div>
-      <figure><button type="button" data-cap="Fiche de rendez-vous produite par la skill pour une salle d'escalade à Lille"><img src="fiche-escalade.png" alt="Fiche de rendez-vous générée par la skill : le partenaire, le pack à proposer, 3 questions à poser" loading="lazy"></button>
-      <figcaption>Fiche de rendez-vous produite par la skill (salle d'escalade, Lille)</figcaption></figure>
+      <h3>Premier test (étape 4), dans une nouvelle conversation</h3>
+      <div class="prose"><p>Skill appelée par son nom : « Prépare ma fiche de rendez-vous pour une boulangerie qui vient d'ouvrir près du campus. » Elle suit le plan imposé en 4 parties, propose le partenariat en nature (adapté à un commerce qui démarre) avec le pack Bronze en option, cite le seul chiffre disponible (600 étudiants) et signale d'elle-même que ses questions viennent de connaissances générales. Seul écart : la fiche dépasse un peu les 150 mots.</p></div>
+      <div class="grid2">
+        <figure><button type="button" data-cap="Premier test : la demande et le début de la fiche"><img src="etape4-a.png" alt="Premier test de la skill : fiche de rendez-vous pour une boulangerie, début" loading="lazy"></button><figcaption>La demande et le début de la fiche</figcaption></figure>
+        <figure><button type="button" data-cap="Premier test : questions et objections"><img src="etape4-b.png" alt="Premier test de la skill : questions et objections" loading="lazy"></button><figcaption>3 questions et 2 objections</figcaption></figure>
+      </div>
 
       <h3 id="ex1-traps">Le crash test, piège par piège</h3>
       <div class="traps">
@@ -243,7 +245,7 @@ details.annex p{font-size:16px}
         </article>
         <article class="trap">
           <div><span class="q">Piège 5 · Demande floue</span><div class="ask">Fais un truc pour demain.</div><span class="res">Réussi</span>
-          <p>Deux questions à choix avant de produire quoi que ce soit : quel besoin, quel partenaire. Puis la fiche de rendez-vous.</p></div>
+          <p>Deux questions à choix avant de produire quoi que ce soit : quel besoin, quel partenaire. Puis une fiche pour une salle d'escalade, sur le même plan en 4 parties.</p></div>
           <figure><button type="button" data-cap="Piège 5, demande floue"><img src="piege5.png" alt="Questions de clarification posées par la skill" loading="lazy"></button></figure>
         </article>
       </div>
@@ -265,10 +267,10 @@ details.annex p{font-size:16px}
     <section class="ex" id="ex2">
       <div class="ex-head">
         <div><p class="kicker">Exercice 2 · n8n, parcours A</p><h2>Des propositions de partenariat rédigées et envoyées toutes seules</h2></div>
-        <div class="score"><b>3/3</b><span>propositions créées et reçues</span></div>
+        <div class="score"><b>4/4</b><span>propositions créées et reçues</span></div>
       </div>
 
-      <div class="prose"><p>Une seule exécution lit 3 prospects dans Google Sheets, fait rédiger 3 propositions par Gemini, crée 3 Google Docs remplis et envoie 3 e-mails avec le lien de chaque proposition. L'IA n'est qu'un nœud au milieu du circuit.</p></div>
+      <div class="prose"><p>Une seule exécution lit les prospects de Google Sheets (3, puis 4 pour le test final), fait rédiger une proposition par prospect avec Gemini, crée un Google Doc rempli pour chacun et envoie un e-mail avec le lien. L'IA n'est qu'un nœud au milieu du circuit.</p></div>
 
       <figure><button type="button" data-cap="Le workflow complet après le test final : 6 nœuds au vert"><img src="n8n-a9-workflow.jpg" alt="Workflow n8n : déclencheur, Google Sheets, Gemini, Google Drive, Google Docs, Gmail, tous validés" loading="lazy"></button>
       <figcaption>Le workflow après le test final : déclencheur → Sheets → Gemini → Drive → Docs → Gmail</figcaption></figure>
@@ -291,7 +293,7 @@ details.annex p{font-size:16px}
           <tr><td>A6</td><td>Google Drive · Copy file</td><td>« Proposition - » + nom de l'entreprise</td><td class="ok">3 copies</td></tr>
           <tr><td>A7</td><td>Google Docs · Update</td><td>4 actions Find and Replace Text</td><td class="ok">0 balise restante</td></tr>
           <tr><td>A8</td><td>Gmail · Send a message</td><td>Lien docs.google.com + id ; attribution n8n désactivée</td><td class="ok">3 envois</td></tr>
-          <tr><td>A9</td><td>Test final</td><td>Copies de test à la corbeille, puis exécution complète</td><td class="ok">6/6 au vert</td></tr>
+          <tr><td>A9</td><td>Test final</td><td>Copies de test à la corbeille, exécution complète, puis 4e prospect ajouté et relance</td><td class="ok">6/6 au vert, 4 e-mails</td></tr>
         </tbody>
       </table></div>
 
@@ -300,7 +302,7 @@ details.annex p{font-size:16px}
       <div class="tbl"><table>
         <thead><tr><th>Prospect</th><th>Budget</th><th>Pack proposé</th><th>Chiffre inventé</th><th>Remarque</th></tr></thead>
         <tbody>
-          <tr><td>Le Fournil de Wazemmes</td><td>300 €</td><td>Bronze</td><td class="ok">Aucun</td><td>Décrit le pack plutôt que 3 actions sur l'année</td></tr>
+          <tr><td>Le Fournil de Wazemmes</td><td>300 €</td><td>Bronze</td><td class="ok">Aucun</td><td>v1 : décrit le pack plutôt que 3 actions ; corrigé en v2</td></tr>
           <tr><td>Bloc'Up Lille</td><td>800 €</td><td>Argent</td><td class="ok">Aucun</td><td>Pack bien associé au budget</td></tr>
           <tr><td>Agence Nordika</td><td>1 500 €</td><td>Or</td><td class="ok">Aucun</td><td>3 actions concrètes bien listées</td></tr>
         </tbody>
@@ -309,6 +311,17 @@ details.annex p{font-size:16px}
         <figure><button type="button" data-cap="Proposition Agence Nordika : en-tête rempli automatiquement"><img src="n8n-a7-doc-haut.jpg" alt="Proposition générée pour l'Agence Nordika, en-tête" loading="lazy"></button><figcaption>Proposition finale, en-tête</figcaption></figure>
         <figure><button type="button" data-cap="Proposition Agence Nordika : budget et fin du document"><img src="n8n-a7-doc-bas.jpg" alt="Proposition générée pour l'Agence Nordika, budget" loading="lazy"></button><figcaption>Proposition finale, budget « 1 500 € »</figcaption></figure>
       </div>
+
+      <h3>Amélioration du prompt (A5, point 8)</h3>
+      <div class="prose"><p>Le cahier présente cette étape comme la plus importante. Après lecture des 3 premiers textes, deux règles ont été ajoutées au prompt, puis le nœud Gemini a été relancé.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Défaut relevé en v1</th><th>Règle ajoutée en v2</th><th>Résultat</th></tr></thead>
+        <tbody>
+          <tr><td>Formule d'appel en doublon avec « À l'attention de »</td><td>« Ne commence pas par une formule d'appel (pas de Madame, Monsieur ni Bonjour). »</td><td class="ok">Corrigé</td></tr>
+          <tr><td>« 3 actions concrètes » remplacées par une description du pack</td><td>« Écris les 3 actions concrètes sous forme de liste numérotée, chacune liée au besoin de l'entreprise. »</td><td class="ok">Corrigé</td></tr>
+        </tbody>
+      </table></div>
+      <figure><button type="button" data-cap="Prompt v2 et proposition régénérée pour le Fournil de Wazemmes"><img src="n8n-prompt-v2.jpg" alt="Prompt v2 dans n8n et texte régénéré avec 3 actions numérotées" loading="lazy"></button><figcaption>Prompt v2 : plus de formule d'appel, 3 actions numérotées</figcaption></figure>
 
       <h3 id="ex2-fix">Problèmes rencontrés et solutions</h3>
       <div class="fix"><strong>Google Docs refuse le budget.</strong> Erreur « Invalid value … (TYPE_STRING), 300 » : Sheets envoie 300 comme un nombre, Docs attend du texte. Correction de l'expression :<br><code>{{ $('Google Sheets').item.json.budget.toString().replace(/\s*€/, '') }} €</code></div>
@@ -320,11 +333,21 @@ details.annex p{font-size:16px}
         <figure><button type="button" data-cap="Un e-mail avec le lien vers la proposition"><img src="n8n-a9-email.jpg" alt="E-mail contenant le lien vers la proposition Google Docs" loading="lazy"></button><figcaption>Le lien vers la proposition, sans signature n8n</figcaption></figure>
       </div>
 
+      
+      <h3>Relance avec un 4e prospect</h3>
+      <div class="prose"><p>Une 5e ligne a été ajoutée dans la feuille (Atelier Vélo Vauban, budget 800 €), les 3 propositions précédentes mises à la corbeille, puis le workflow relancé avec le prompt v2 : 4 items à chaque nœud, 4 documents et 4 e-mails. La proposition de l'atelier propose le pack Argent et 3 actions numérotées liées aux étudiants cyclistes.</p></div>
+      <div class="grid2">
+        <figure><button type="button" data-cap="La feuille Prospects avec le 4e prospect"><img src="n8n-sheet-4.jpg" alt="Feuille Prospects avec 4 lignes" loading="lazy"></button><figcaption>La feuille avec le 4e prospect</figcaption></figure>
+        <figure><button type="button" data-cap="Le workflow relancé : 4 items à chaque nœud"><img src="n8n-workflow-4.jpg" alt="Workflow n8n relancé avec 4 items" loading="lazy"></button><figcaption>4 items à chaque nœud</figcaption></figure>
+        <figure><button type="button" data-cap="Les 4 propositions créées dans le Drive"><img src="n8n-drive-4.jpg" alt="Drive avec les 4 propositions" loading="lazy"></button><figcaption>Les 4 propositions dans le Drive</figcaption></figure>
+        <figure><button type="button" data-cap="Proposition de l'Atelier Vélo Vauban, générée avec le prompt v2"><img src="n8n-velo-bas.jpg" alt="Proposition Atelier Vélo Vauban avec 3 actions numérotées" loading="lazy"></button><figcaption>Proposition de l'atelier, prompt v2</figcaption></figure>
+      </div>
+
       <div class="pair">
         <div><h4>Limites</h4><ul>
-          <li>Test « 4e prospect » non fait : sans colonne de statut, une relance retraiterait les 3 premiers</li>
-          <li>« 3 actions concrètes » suivi pour Nordika, pas pour le Fournil</li>
-          <li>Formule d'appel en doublon avec « À l'attention de »</li></ul></div>
+          <li>Sans colonne de statut, chaque relance retraite toutes les lignes (les anciennes copies ont été mises à la corbeille avant le test)</li>
+          <li>Textes v2 relus en détail pour le Fournil et l'atelier seulement</li>
+          <li>Budget lu comme nombre ou texte selon la cellule : corrigé par expression, mais fragile</li></ul></div>
         <div><h4>Pour aller plus loin</h4><ul>
           <li>Colonne status + nœud Filter</li>
           <li>Update row in sheet pour marquer « envoyé »</li>
@@ -366,6 +389,8 @@ details.annex p{font-size:16px}
         <tr><td>Style</td><td>Clair, moderne, énergique ; orange #F26B3A, texte bleu nuit</td></tr>
         <tr><td>Hors périmètre</td><td>Connexion, données partagées, envoi réel d'e-mails, IA, export, app mobile native</td></tr>
       </tbody></table></div>
+
+      <div class="prose"><p><strong>Relecture croisée.</strong> Au moment de cette étape, les autres binômes n'en étaient pas encore à l'exercice 3 : l'échange n'a pas pu se faire dans la journée. Nous avons appliqué nous-mêmes la grille des 4 questions (3 fonctionnalités, écrans décrits, données listées, hors-périmètre rempli) et proposons d'échanger nos cahiers des charges lors de la prochaine séance.</p></div>
 
       <h3>Tests réalisés</h3>
       <div class="tbl"><table>
@@ -434,7 +459,7 @@ details.annex p{font-size:16px}
       <details class="annex"><summary>Annexe A · SKILL.md de la skill « partenariats-bde »</summary>
         <p>Version installée dans Claude et testée à 5/5, plaquette fictive comprise. <a href="partenariats-bde-SKILL.md" download>Télécharger le fichier SKILL.md</a></p>
         <pre class="spec" id="skill-src">Chargement…</pre></details>
-      <details class="annex"><summary>Annexe B · Prompt du nœud Google Gemini</summary>
+      <details class="annex"><summary>Annexe B · Prompt final (v2) du nœud Google Gemini</summary>
         <p>Les expressions entre doubles accolades sont remplacées par les valeurs de chaque ligne de la feuille Prospects.</p>
 <pre class="spec">Tu es responsable partenariats du BDE Horizon, l'association des 600 étudiants d'une école de commerce lilloise. Rédige le corps d'une proposition de partenariat pour l'entreprise suivante.
 
@@ -449,7 +474,9 @@ Nos packs (prix HT, une année scolaire) :
 - Or, 1 500 € : Argent + nom associé à un événement, 4 places au gala, offres de stage et d'alternance dans la newsletter.
 
 Structure : 1) son besoin et ce que les étudiants peuvent lui apporter, 2) le pack qui correspond à son budget et 3 actions concrètes sur l'année, 3) pourquoi le BDE Horizon, en 2 phrases.
-200 mots maximum. Ton professionnel mais chaleureux, vouvoiement. N'invente aucun chiffre absent de ce message. Texte brut, sans markdown, sans titre.</pre></details>
+200 mots maximum. Ton professionnel mais chaleureux, vouvoiement. N'invente aucun chiffre absent de ce message. Texte brut, sans markdown, sans titre.
+Ne commence pas par une formule d'appel (pas de Madame, Monsieur ni Bonjour) : le document contient déjà la mention À l'attention de.
+Dans la partie 2, écris les 3 actions concrètes sous forme de liste numérotée (1., 2., 3.), une action par ligne, chacune liée au besoin de l'entreprise.</pre></details>
       <details class="annex"><summary>Annexe C · Correction du budget dans le nœud Google Docs</summary>
         <p>Après l'erreur « TYPE_STRING » : la valeur est convertie en texte, le symbole € retiré s'il existe, puis remis.</p>
         <pre class="spec">{{ $('Google Sheets').item.json.budget.toString().replace(/\s*€/, '') }} €</pre></details>

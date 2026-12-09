@@ -1,5 +1,5 @@
 {
-  "name": "exercice n8n - Louis",
+  "name": "exercice n8n - Nicolas et Louis",
   "nodes": [
     {
       "parameters": {},
@@ -48,7 +48,7 @@
         "messages": {
           "values": [
             {
-              "content": "=Tu es responsable partenariats du BDE Horizon, l'association des 600 étudiants d'une école de commerce lilloise. Rédige le corps d'une proposition de partenariat pour l'entreprise suivante.\n\nEntreprise : {{ $json.company }}\nContact : {{ $json.contact }}\nBesoin : {{ $json.need }}\nBudget : {{ $json.budget }}\n\nNos packs (prix HT, une année scolaire) :\n- Bronze, 300 € : logo sur nos réseaux, 1 publication dédiée, mention dans le guide de l'étudiant.\n- Argent, 800 € : Bronze + logo sur les affiches de 4 événements, un stand au forum entreprises, 2 publications.\n- Or, 1 500 € : Argent + nom associé à un événement, 4 places au gala, offres de stage et d'alternance dans la newsletter.\n\nStructure : 1) son besoin et ce que les étudiants peuvent lui apporter, 2) le pack qui correspond à son budget et 3 actions concrètes sur l'année, 3) pourquoi le BDE Horizon, en 2 phrases.\n200 mots maximum. Ton professionnel mais chaleureux, vouvoiement. N'invente aucun chiffre absent de ce message. Texte brut, sans markdown, sans titre."
+              "content": "=Tu es responsable partenariats du BDE Horizon, l'association des 600 étudiants d'une école de commerce lilloise. Rédige le corps d'une proposition de partenariat pour l'entreprise suivante.\n\nEntreprise : {{ $json.company }}\nContact : {{ $json.contact }}\nBesoin : {{ $json.need }}\nBudget : {{ $json.budget }}\n\nNos packs (prix HT, une année scolaire) :\n- Bronze, 300 € : logo sur nos réseaux, 1 publication dédiée, mention dans le guide de l'étudiant.\n- Argent, 800 € : Bronze + logo sur les affiches de 4 événements, un stand au forum entreprises, 2 publications.\n- Or, 1 500 € : Argent + nom associé à un événement, 4 places au gala, offres de stage et d'alternance dans la newsletter.\n\nStructure : 1) son besoin et ce que les étudiants peuvent lui apporter, 2) le pack qui correspond à son budget et 3 actions concrètes sur l'année, 3) pourquoi le BDE Horizon, en 2 phrases.\n200 mots maximum. Ton professionnel mais chaleureux, vouvoiement. N'invente aucun chiffre absent de ce message. Texte brut, sans markdown, sans titre.\nNe commence pas par une formule d'appel (pas de Madame, Monsieur ni Bonjour) : le document contient déjà la mention À l'attention de.\nDans la partie 2, écris les 3 actions concrètes sous forme de liste numérotée (1., 2., 3.), une action par ligne, chacune liée au besoin de l'entreprise."
             }
           ]
         },
