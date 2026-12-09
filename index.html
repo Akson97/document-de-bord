@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Document de bord · Fondamentaux de l'IA, séance 2 · Louis Trackoen</title>
+<title>Document de bord · Fondamentaux de l'IA, séance 2 · Nicolas Blaszczyk et Louis Trackoen</title>
 <meta name="description" content="Compte rendu de la séance 2 des Fondamentaux de l'IA (Euridis, MPC) : une skill Claude, un workflow n8n et une application web, autour des partenariats du BDE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,15 +124,31 @@ dialog.lb p{color:#fff;font-family:var(--display);font-size:15px;margin:10px 2px
 pre.spec{white-space:pre-wrap;font-family:var(--text);font-size:16px;background:#F7F8FB;border:1px solid var(--line);border-radius:12px;padding:20px 22px;max-height:520px;overflow:auto}
 
 footer{max-width:1180px;margin:0 auto;padding:10px 24px 60px;font-family:var(--display);font-size:14px;color:var(--ink-soft)}
+
+/* cycle de vente */
+.cycle{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 30px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cycle article{padding:20px 20px 22px;border-right:1px solid var(--line);position:relative}
+.cycle article:last-child{border-right:0}
+.cycle .step{font-family:var(--display);font-weight:800;font-size:28px;color:var(--cobalt);display:block;margin-bottom:6px}
+.cycle article:not(:last-child) .step::after{content:"";position:absolute;right:-9px;top:30px;width:16px;height:16px;background:var(--sheet);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.cycle h4{margin:0 0 8px}
+.cycle p{font-size:16px;margin:0 0 .7em}
+.cycle .gain{color:var(--pass)}
+.cycle .watch{color:var(--warn);font-size:15px}
+@media (max-width:860px){.cycle{grid-template-columns:1fr}.cycle article{border-right:0;border-bottom:1px solid var(--line)}.cycle article:not(:last-child) .step::after{display:none}}
+details.annex{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:12px 0;background:#FBFCFE}
+details.annex summary{font-family:var(--display);font-weight:600;font-size:17px;cursor:pointer;padding:15px 0}
+details.annex[open]{padding-bottom:16px}
+details.annex p{font-size:16px}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="hero-inner">
-    <p class="byline">Louis Trackoen · Euridis Business School, MPC bloc 1 · séance 2 du 9 décembre 2026, en autonomie</p>
+    <p class="byline">Présenté par <strong style="color:#fff">Nicolas Blaszczyk et Louis Trackoen</strong><br>Mastère 724 Ingénieur d'affaires, Euridis Business School · Fondamentaux de l'IA, séance 2 du 9 décembre 2026 · formateur : Pierre Lefebvre (hIAppy)</p>
     <h1>Une skill, un workflow, une app. Le tout en une journée.</h1>
-    <p class="lede">Fil rouge : les partenariats du BDE. J'ai appris le métier à Claude, automatisé les propositions commerciales avec n8n, puis transformé un cahier des charges en application en ligne. Toutes les entreprises et tous les chiffres sont fictifs.</p>
+    <p class="lede">Fil rouge : les partenariats du BDE. Nous avons appris le métier à Claude, automatisé les propositions commerciales avec n8n, puis transformé un cahier des charges en application en ligne. Toutes les entreprises et tous les chiffres sont fictifs.</p>
 
     <div class="day" aria-label="Déroulé de la journée">
       <div class="day-head"><span>La journée, telle qu'elle s'est déroulée</span><span>Tous les tests passés</span></div>
@@ -167,7 +183,9 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 60px;font-family:var(--d
       <li class="sub"><a href="#ex2-fix">Problèmes et solutions</a></li>
       <li><a href="#ex3">Exercice 3 · Application</a></li>
       <li class="sub"><a href="#ex3-spec">Cahier des charges</a></li>
+      <li><a href="#affaires">Pour un ingénieur d'affaires</a></li>
       <li><a href="#bilan">Bilan de la journée</a></li>
+      <li><a href="#annexes">Annexes</a></li>
     </ol>
   </nav>
 
@@ -371,6 +389,27 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 60px;font-family:var(--d
       <p class="takeaway">Un cahier des charges d'une page, avec un hors-périmètre clair, suffit pour obtenir une app utile du premier coup.</p>
     </section>
 
+    <!-- ================= INGENIEUR D'AFFAIRES ================= -->
+    <section class="ex" id="affaires">
+      <div class="ex-head"><div><p class="kicker">Mastère 724 Ingénieur d'affaires</p><h2>Ce que ces outils changent pour un ingénieur d'affaires</h2></div></div>
+      <div class="prose"><p>Les trois outils de la séance couvrent les trois temps d'un cycle de vente B2B : préparer le rendez-vous, produire la proposition, suivre le pipe. L'IA n'y remplace pas le commercial ; elle lui retire le travail répétitif pour lui laisser la relation client et la négociation.</p></div>
+      <div class="cycle">
+        <article><span class="step">Préparer</span><h4>Skill Claude</h4><p>Fiche de préparation, réponses aux objections alignées sur l'offre officielle, formation d'un nouveau commercial.</p><p class="gain">Des réponses cohérentes avec les vrais prix, moins d'improvisation devant le client.</p><p class="watch">La skill ne vaut que ce que valent ses documents : à mettre à jour à chaque changement d'offre.</p></article>
+        <article><span class="step">Produire</span><h4>Workflow n8n + IA</h4><p>Proposition personnalisée générée depuis le CRM ou un tableur, mise en page dans le modèle de l'entreprise, envoyée automatiquement.</p><p class="gain">Moins de copier-coller, un délai de réponse plus court, une mise en forme toujours conforme.</p><p class="watch">Relecture humaine avant tout envoi réel ; aucune donnée client dans un outil gratuit.</p></article>
+        <article><span class="step">Suivre</span><h4>Application web</h4><p>Suivi des relances, objectif commercial visible, message de relance prêt à l'emploi.</p><p class="gain">Plus de relance oubliée, une vision claire de l'atteinte des objectifs.</p><p class="watch">Dès que l'équipe dépasse une personne, les données doivent vivre dans le CRM partagé.</p></article>
+      </div>
+      <div class="pair">
+        <div><h4>Transposition en entreprise d'alternance</h4><ul>
+          <li><strong>Skill</strong> nourrie des fiches produits et de la grille tarifaire publique, pour préparer chaque rendez-vous prospect</li>
+          <li><strong>Workflow</strong> branché sur le CRM qui prépare un premier jet de proposition ou de devis, relu avant envoi</li>
+          <li><strong>App</strong> de suivi des relances de prospection, ou calculateur de devis pour les offres standard</li></ul></div>
+        <div><h4>Conformité et données</h4><ul>
+          <li>Prospection B2B par e-mail : identifier l'expéditeur, proposer l'opposition aux envois, tenir à jour la liste des oppositions (RGPD)</li>
+          <li>Les offres gratuites peuvent réutiliser les échanges pour l'entraînement : pas de données clients réelles</li>
+          <li>Un texte généré engage l'entreprise : prix, délais et engagements se vérifient avant l'envoi</li></ul></div>
+      </div>
+    </section>
+
     <!-- ================= BILAN ================= -->
     <section class="ex" id="bilan">
       <div class="ex-head"><div><p class="kicker">Fin de journée</p><h2>Bilan</h2></div></div>
@@ -389,10 +428,44 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 60px;font-family:var(--d
         <p>Les trois outils reposent sur la même compétence : décrire précisément ce qu'on attend, donner les bonnes informations, puis vérifier le résultat. Une skill, un prompt et un cahier des charges sont trois formes de la même méthode, COFRE.</p>
       </div>
     </section>
+    <section class="ex" id="annexes">
+      <div class="ex-head"><div><p class="kicker">Pour reproduire</p><h2>Annexes</h2></div></div>
+      <div class="prose"><p>Les textes complets des trois outils, tels qu'ils tournent à la fin de la séance.</p></div>
+      <details class="annex"><summary>Annexe A · SKILL.md de la skill « partenariats-bde »</summary>
+        <p>Version installée dans Claude et testée à 5/5, plaquette fictive comprise. <a href="partenariats-bde-SKILL.md" download>Télécharger le fichier SKILL.md</a></p>
+        <pre class="spec" id="skill-src">Chargement…</pre></details>
+      <details class="annex"><summary>Annexe B · Prompt du nœud Google Gemini</summary>
+        <p>Les expressions entre doubles accolades sont remplacées par les valeurs de chaque ligne de la feuille Prospects.</p>
+<pre class="spec">Tu es responsable partenariats du BDE Horizon, l'association des 600 étudiants d'une école de commerce lilloise. Rédige le corps d'une proposition de partenariat pour l'entreprise suivante.
+
+Entreprise : {{ $json.company }}
+Contact : {{ $json.contact }}
+Besoin : {{ $json.need }}
+Budget : {{ $json.budget }}
+
+Nos packs (prix HT, une année scolaire) :
+- Bronze, 300 € : logo sur nos réseaux, 1 publication dédiée, mention dans le guide de l'étudiant.
+- Argent, 800 € : Bronze + logo sur les affiches de 4 événements, un stand au forum entreprises, 2 publications.
+- Or, 1 500 € : Argent + nom associé à un événement, 4 places au gala, offres de stage et d'alternance dans la newsletter.
+
+Structure : 1) son besoin et ce que les étudiants peuvent lui apporter, 2) le pack qui correspond à son budget et 3 actions concrètes sur l'année, 3) pourquoi le BDE Horizon, en 2 phrases.
+200 mots maximum. Ton professionnel mais chaleureux, vouvoiement. N'invente aucun chiffre absent de ce message. Texte brut, sans markdown, sans titre.</pre></details>
+      <details class="annex"><summary>Annexe C · Correction du budget dans le nœud Google Docs</summary>
+        <p>Après l'erreur « TYPE_STRING » : la valeur est convertie en texte, le symbole € retiré s'il existe, puis remis.</p>
+        <pre class="spec">{{ $('Google Sheets').item.json.budget.toString().replace(/\s*€/, '') }} €</pre></details>
+      <details class="annex"><summary>Annexe D · Export du workflow n8n</summary>
+        <p>Le workflow complet, sans identifiants de connexion. Il s'importe dans n8n (Import from File) ; il faut ensuite reconnecter les 4 comptes Google et choisir la feuille et le modèle. <a href="workflow-n8n.json" download>Télécharger workflow-n8n.json</a></p></details>
+      <details class="annex"><summary>Annexe E · Liens</summary>
+        <div class="tbl"><table><tbody>
+          <tr><td>Application</td><td><a href="https://horizon-partenaires.vercel.app" target="_blank" rel="noopener">horizon-partenaires.vercel.app</a></td></tr>
+          <tr><td>Code de l'application</td><td><a href="https://github.com/Akson97/horizon-partenaires" target="_blank" rel="noopener">github.com/Akson97/horizon-partenaires</a></td></tr>
+          <tr><td>Code de ce site et export n8n</td><td><a href="https://github.com/Akson97/document-de-bord" target="_blank" rel="noopener">github.com/Akson97/document-de-bord</a></td></tr>
+        </tbody></table></div></details>
+    </section>
   </main>
 </div>
 
-<footer>Document de bord de Louis Trackoen pour Pierre Lefebvre (hIAppy), Fondamentaux de l'IA, séance 2. Données fictives, aucune information réelle d'entreprise.</footer>
+<footer>Document de bord de Nicolas Blaszczyk et Louis Trackoen, Mastère 724 Ingénieur d'affaires, Euridis Business School, pour Pierre Lefebvre (hIAppy). Fondamentaux de l'IA, séance 2. Données fictives, aucune information réelle d'entreprise.</footer>
 
 <dialog class="lb" id="lb" aria-label="Capture agrandie"><img alt=""><p></p></dialog>
 
@@ -409,6 +482,9 @@ const links=[...document.querySelectorAll('nav.toc a')];
 const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-30% 0px -60% 0px'});
 targets.forEach(t=>t&&obs.observe(t));
+
+// Annexe A : charger le SKILL.md
+fetch('partenariats-bde-SKILL.md').then(r=>r.ok?r.text():Promise.reject()).then(t=>{document.getElementById('skill-src').textContent=t}).catch(()=>{document.getElementById('skill-src').textContent='Fichier disponible au téléchargement ci-dessus.'});
 </script>
 </body>
 </html>

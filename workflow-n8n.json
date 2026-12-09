@@ -1,0 +1,204 @@
+{
+  "name": "exercice n8n - Louis",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Prospects"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Feuille 1"
+        },
+        "options": {}
+      },
+      "id": "a2",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Gemini 3.8 Flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Tu es responsable partenariats du BDE Horizon, l'association des 600 étudiants d'une école de commerce lilloise. Rédige le corps d'une proposition de partenariat pour l'entreprise suivante.\n\nEntreprise : {{ $json.company }}\nContact : {{ $json.contact }}\nBesoin : {{ $json.need }}\nBudget : {{ $json.budget }}\n\nNos packs (prix HT, une année scolaire) :\n- Bronze, 300 € : logo sur nos réseaux, 1 publication dédiée, mention dans le guide de l'étudiant.\n- Argent, 800 € : Bronze + logo sur les affiches de 4 événements, un stand au forum entreprises, 2 publications.\n- Or, 1 500 € : Argent + nom associé à un événement, 4 places au gala, offres de stage et d'alternance dans la newsletter.\n\nStructure : 1) son besoin et ce que les étudiants peuvent lui apporter, 2) le pack qui correspond à son budget et 3 actions concrètes sur l'année, 3) pourquoi le BDE Horizon, en 2 phrases.\n200 mots maximum. Ton professionnel mais chaleureux, vouvoiement. N'invente aucun chiffre absent de ce message. Texte brut, sans markdown, sans titre."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Message a model",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "name": "=Proposition - {{ $('Google Sheets').item.json.company }}",
+        "options": {}
+      },
+      "id": "a4",
+      "name": "Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "{{company}}",
+              "replaceText": "={{ $('Google Sheets').item.json.company }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{contact}}",
+              "replaceText": "={{ $('Google Sheets').item.json.contact }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{budget}}",
+              "replaceText": "={{ $('Google Sheets').item.json.budget.toString().replace(/\\s*€/, '') }} €"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{{proposal}}",
+              "replaceText": "={{ $('Message a model').item.json.content.parts[0].text }}"
+            }
+          ]
+        }
+      },
+      "id": "a5",
+      "name": "Google Docs",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets').item.json.email }}",
+        "subject": "=Votre proposition de partenariat BDE Horizon - {{ $('Google Sheets').item.json.company }}",
+        "emailType": "text",
+        "message": "=Bonjour, voici la proposition de partenariat que nous avons préparée pour vous : https://docs.google.com/document/d/{{ $('Google Drive').item.json.id }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a6",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Google Docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Docs": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
